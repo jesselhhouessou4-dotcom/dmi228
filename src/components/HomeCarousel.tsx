@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useReducedMotion } from "@/components/HomeMotion";
 import { CAROUSEL_HOLD_MS, CAROUSEL_TRANSITION_MS, nextSlide, swipeDirection } from "@/lib/home-motion";
 import type { Dish } from "@/lib/dishes";
+import logo from "@/assets/dmi-new-logo.png.asset.json";
 
 export function HomeCarousel({ dishes }: { dishes: Dish[] }) {
   const pics = dishes.filter((dish): dish is Dish & { image_url: string } => Boolean(dish.image_url));
@@ -36,7 +37,11 @@ export function HomeCarousel({ dishes }: { dishes: Dish[] }) {
     return () => clearTimeout(timer);
   }, [paused, moving, index, slides.length, change]);
 
-  if (!slides.length) return <div aria-hidden="true" className="aspect-[4/3] w-full rounded-[2.5rem] bg-muted/40" />;
+  if (!slides.length) return (
+    <div aria-hidden="true" className="flex aspect-[4/3] w-full items-center justify-center">
+      <img src={logo.url} alt="" width={96} height={96} className="h-24 w-24 animate-pulse rounded-3xl opacity-30" />
+    </div>
+  );
   return (
     <div className="home-carousel relative" role="region" aria-roledescription="carrousel" aria-label="Nos plats"
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
