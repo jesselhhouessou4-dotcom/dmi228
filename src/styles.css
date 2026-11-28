@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Merriweather", Georgia, serif;
-  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-sans: "Lexend", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -42,31 +42,59 @@
 
 :root {
   --radius: 1rem;
-  /* Logo palette: deep green #006A38 + off-white #F0F0F0 */
-  --brand: oklch(0.45 0.12 153);
-  --brand-deep: oklch(0.34 0.09 153);
-  --brand-foreground: oklch(0.955 0 0);
-  --background: oklch(0.975 0.004 140);
-  --foreground: oklch(0.25 0.05 153);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.25 0.05 153);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.25 0.05 153);
-  --primary: oklch(0.45 0.12 153);
-  --primary-foreground: oklch(0.955 0 0);
-  --secondary: oklch(0.93 0.025 150);
-  --secondary-foreground: oklch(0.34 0.09 153);
-  --muted: oklch(0.945 0.01 150);
-  --muted-foreground: oklch(0.48 0.03 153);
-  --accent: oklch(0.92 0.035 150);
-  --accent-foreground: oklch(0.34 0.09 153);
-  --destructive: oklch(0.577 0.2 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.9 0.015 150);
-  --input: oklch(0.9 0.015 150);
-  --ring: oklch(0.45 0.12 153);
-  --shadow-bubble: 0 10px 30px -12px oklch(0.34 0.09 153 / 0.35);
-  --shadow-home-raised: 0 16px 32px -10px oklch(0.25 0.05 153 / 0.42);
+  /* Palette Vioum (thème clair) : crème + violets soutenus */
+  --brand: oklch(0.968 0.016 99); /* #f7f5e9 : surface des en-têtes et de l'accueil */
+  --brand-deep: oklch(0.368 0.133 288); /* #3f2d80 */
+  --brand-foreground: oklch(0.239 0.027 287); /* #1e1d2b */
+  --background: oklch(0.968 0.016 99); /* #f7f5e9 */
+  --foreground: oklch(0.239 0.027 287); /* #1e1d2b */
+  --card: oklch(0.990 0.008 99); /* #fdfcf6 */
+  --card-foreground: oklch(0.239 0.027 287);
+  --popover: oklch(0.990 0.008 99);
+  --popover-foreground: oklch(0.239 0.027 287);
+  --primary: oklch(0.459 0.159 291); /* #5b40a8 */
+  --primary-foreground: oklch(0.990 0.008 99);
+  --secondary: oklch(0.926 0.028 300); /* #e9e3f7 */
+  --secondary-foreground: oklch(0.368 0.133 288); /* #3f2d80 */
+  --muted: oklch(0.939 0.020 95); /* #efebdc */
+  --muted-foreground: oklch(0.471 0.039 289); /* #5a5870 */
+  --accent: oklch(0.926 0.028 300); /* teinte violette douce (survols) */
+  --accent-foreground: oklch(0.368 0.133 288);
+  --destructive: oklch(0.536 0.161 17); /* #b83a4b */
+  --destructive-foreground: oklch(0.990 0.008 99);
+  --border: oklch(0.899 0.028 300); /* #e0daee */
+  --input: oklch(0.844 0.045 298); /* #cfc6e6 */
+  --ring: oklch(0.459 0.159 291);
+  --shadow-bubble: 0 10px 30px -12px oklch(0.368 0.133 288 / 0.35);
+  --shadow-home-raised: 0 16px 32px -10px oklch(0.239 0.027 287 / 0.42);
+}
+
+/* Thème sombre Vioum (par défaut) */
+.dark {
+  --brand: oklch(0.222 0.004 264); /* #1a1b1d */
+  --brand-deep: oklch(0.461 0.095 281); /* #4f518c */
+  --brand-foreground: oklch(0.939 0.028 102); /* #eeecd7 */
+  --background: oklch(0.222 0.004 264); /* #1a1b1d */
+  --foreground: oklch(0.939 0.028 102); /* #eeecd7 */
+  --card: oklch(0.240 0.016 280); /* #1e1f27 */
+  --card-foreground: oklch(0.939 0.028 102);
+  --popover: oklch(0.240 0.016 280);
+  --popover-foreground: oklch(0.939 0.028 102);
+  --primary: oklch(0.642 0.136 295); /* #937ad6 */
+  --primary-foreground: oklch(0.222 0.004 264);
+  --secondary: oklch(0.255 0.026 281); /* #20212f */
+  --secondary-foreground: oklch(0.939 0.028 102);
+  --muted: oklch(0.247 0.020 281); /* #1f202b */
+  --muted-foreground: oklch(0.759 0.020 103); /* #b3b1a3 */
+  --accent: oklch(0.255 0.026 281);
+  --accent-foreground: oklch(0.939 0.028 102);
+  --destructive: oklch(0.694 0.145 15); /* #e8737f */
+  --destructive-foreground: oklch(0.222 0.004 264);
+  --border: oklch(0.304 0.056 281); /* #2a2b4a */
+  --input: oklch(0.385 0.076 281); /* #3c3e6b */
+  --ring: oklch(0.642 0.136 295);
+  --shadow-bubble: 0 10px 30px -12px oklch(0 0 0 / 0.55);
+  --shadow-home-raised: 0 16px 32px -10px oklch(0 0 0 / 0.6);
 }
 
 .home-intro { min-height: min(760px, 88svh); }
