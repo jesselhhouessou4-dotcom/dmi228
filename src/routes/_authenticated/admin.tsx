@@ -18,9 +18,9 @@ import { GroupPricing } from "@/components/admin/GroupPricing";
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
-      { title: "Espace admin — Don't mind it !" },
+      { title: "Espace admin — Vioum" },
       { name: "description", content: "Gestion des articles, commandes et horaires." },
-      { property: "og:title", content: "Espace admin — Don't mind it !" },
+      { property: "og:title", content: "Espace admin — Vioum" },
       { property: "og:description", content: "Gestion des articles, commandes et horaires." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -71,7 +71,7 @@ function AdminPage() {
     navigate({ to: "/auth", replace: true });
   };
 
-  const out = <button onClick={signOut} className="shrink-0 rounded-full bg-brand-foreground px-3 py-2 text-xs font-bold text-brand sm:px-4 sm:text-sm">Déconnexion</button>;
+  const out = <button onClick={signOut} className="shrink-0 rounded-full bg-primary px-3 py-2 text-xs font-bold text-primary-foreground sm:px-4 sm:text-sm">Déconnexion</button>;
 
   if (isLoading) return <div className="min-h-screen"><SiteHeader right={out} /></div>;
   if (!isAdmin)
@@ -143,7 +143,7 @@ function Orders() {
         playChime();
         navigator.vibrate?.([300, 150, 300]);
         if ("Notification" in window && Notification.permission === "granted" && document.hidden) {
-          try { new Notification("Don't mind it ! — Nouvelle commande", { body: msg, icon: "/favicon.png" }); } catch { /* mobile may block */ }
+          try { new Notification("Vioum — Nouvelle commande", { body: msg, icon: "/favicon.png" }); } catch { /* mobile may block */ }
         }
         qc.invalidateQueries({ queryKey: ["orders"] });
       })
@@ -571,7 +571,7 @@ function Customers() {
         <h3 className="font-bold">Envoyer un message à tous les clients</h3>
         <Input placeholder="Titre (ex : Nouveau plat !)" value={title} onChange={e => setTitle(e.target.value)} maxLength={100} />
         <Textarea placeholder="Message" value={message} onChange={e => setMessage(e.target.value)} maxLength={500} />
-        <button disabled={busy} className="rounded-full bg-brand px-4 py-2 font-bold text-brand-foreground disabled:opacity-50">Envoyer</button>
+        <button disabled={busy} className="rounded-full bg-primary px-4 py-2 font-bold text-primary-foreground disabled:opacity-50">Envoyer</button>
       </form>
       <div className="space-y-2">
         <h3 className="font-bold">{data.length} client(s) inscrit(s)</h3>

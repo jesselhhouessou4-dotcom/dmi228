@@ -19,7 +19,7 @@ const spaceOptions = (id: string) => queryOptions({ queryKey: ["customer-space",
 export const Route = createFileRoute("/_authenticated/mon-espace")({
   validateSearch: z.object({ tab: z.enum(["orders", "notifications", "profile"]).optional() }),
   loader: ({ context }) => context.queryClient.ensureQueryData(spaceOptions(context.user.id)),
-  head: () => ({ meta: [ { title: "Mon espace — Don't mind it !" }, { name: "description", content: "Tes commandes, ton profil et tes notifications DMI." }, { property: "og:title", content: "Mon espace — Don't mind it !" }, { property: "og:description", content: "Retrouve tes commandes et tes notifications." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" } ] }),
+  head: () => ({ meta: [ { title: "Mon espace — Vioum" }, { name: "description", content: "Tes commandes, ton profil et tes notifications Vioum." }, { property: "og:title", content: "Mon espace — Vioum" }, { property: "og:description", content: "Retrouve tes commandes et tes notifications." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" } ] }),
   component: CustomerSpace,
 });
 type Line = { dish_id: string; name: string; quantity: number; price: number; format?: string | null; extras?: { id: string; name: string; price: number; quantity: number }[] };
