@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { useReducedMotion } from "@/components/HomeMotion";
 import { CAROUSEL_HOLD_MS, CAROUSEL_TRANSITION_MS, nextSlide, swipeDirection } from "@/lib/home-motion";
 import type { Dish } from "@/lib/dishes";
-import logo from "@/assets/dmi-new-logo.png.asset.json";
 
 export function HomeCarousel({ dishes }: { dishes: Dish[] }) {
   const pics = dishes.filter((dish): dish is Dish & { image_url: string } => Boolean(dish.image_url));
@@ -39,7 +38,7 @@ export function HomeCarousel({ dishes }: { dishes: Dish[] }) {
 
   if (!slides.length) return (
     <div aria-hidden="true" className="flex aspect-[4/3] w-full items-center justify-center">
-      <img src={logo.url} alt="" width={96} height={96} className="h-24 w-24 animate-pulse rounded-3xl opacity-30" />
+      <img src="/logo-vioum-mark.png" alt="" width={96} height={92} className="hidden h-24 w-auto animate-pulse opacity-30 dark:block" /><img src="/logo-vioum-mark-clair.png" alt="" width={96} height={92} className="block h-24 w-auto animate-pulse opacity-30 dark:hidden" />
     </div>
   );
   return (
