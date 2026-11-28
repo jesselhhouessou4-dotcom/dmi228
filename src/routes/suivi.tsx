@@ -16,9 +16,9 @@ export const Route = createFileRoute("/suivi")({
   validateSearch: z.object({ n: z.string().optional() }),
   head: () => ({
     meta: [
-      { title: "Suivre ma commande — Don't mind it !" },
-      { name: "description", content: "Suis l'état de ta commande en direct avec ton numéro DMI." },
-      { property: "og:title", content: "Suivre ma commande — Don't mind it !" },
+      { title: "Suivre ma commande — Vioum" },
+      { name: "description", content: "Suis l'état de ta commande en direct avec ton numéro de commande." },
+      { property: "og:title", content: "Suivre ma commande — Vioum" },
       { property: "og:description", content: "Suis ta commande en direct." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

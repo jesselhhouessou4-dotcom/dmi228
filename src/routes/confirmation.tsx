@@ -8,9 +8,9 @@ export const Route = createFileRoute("/confirmation")({
   validateSearch: z.object({ p: z.enum(["mobile_money", "cash"]).optional(), n: z.string().optional() }),
   head: () => ({
     meta: [
-      { title: "Commande envoyée ! — Don't mind it !" },
+      { title: "Commande envoyée ! — Vioum" },
       { name: "description", content: "Ta commande a bien été envoyée." },
-      { property: "og:title", content: "Commande envoyée ! — Don't mind it !" },
+      { property: "og:title", content: "Commande envoyée ! — Vioum" },
       { property: "og:description", content: "Merci pour ta commande." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -32,7 +32,7 @@ function Confirmation() {
           {p === "mobile_money" ? "N'oublie pas d'envoyer la capture du paiement au 99 84 85 22." : p === "cash" ? "Vous paierez à la livraison." : "On s'occupe de tout."}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          {n && <Link to="/suivi" search={{ n }} className="inline-flex h-12 items-center rounded-full bg-brand-foreground px-8 font-bold text-brand">Suivre ma commande</Link>}
+          {n && <Link to="/suivi" search={{ n }} className="inline-flex h-12 items-center rounded-full bg-primary px-8 font-bold text-primary-foreground">Suivre ma commande</Link>}
           <Link to="/" className="inline-flex h-12 items-center rounded-full border border-brand-foreground px-8 font-bold">Retour à l'accueil</Link>
         </div>
         <div className="mt-8">

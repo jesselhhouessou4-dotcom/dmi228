@@ -64,10 +64,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Don't mind it !" },
+      { title: "Vioum" },
       { name: "description", content: "Commande tes repas en ligne, on s'occupe de tout." },
-      { name: "theme-color", content: "#006a37" },
-      { name: "apple-mobile-web-app-title", content: "DMI 228" },
+      { name: "theme-color", content: "#1A1B1D" },
+      { name: "apple-mobile-web-app-title", content: "Vioum" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -76,7 +76,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -85,11 +85,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// Thème sombre (couleurs Vioum) par défaut ; le choix « clair » est mémorisé sur l'appareil.
+const themeScript = `try{if(localStorage.getItem('theme')!=='light')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('dark')}`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         {children}

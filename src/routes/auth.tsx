@@ -8,9 +8,9 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Connexion admin — Don't mind it !" },
+      { title: "Connexion admin — Vioum" },
       { name: "description", content: "Espace administrateur." },
-      { property: "og:title", content: "Connexion admin — Don't mind it !" },
+      { property: "og:title", content: "Connexion admin — Vioum" },
       { property: "og:description", content: "Espace administrateur." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

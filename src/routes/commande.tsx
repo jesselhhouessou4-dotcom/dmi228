@@ -21,9 +21,9 @@ import { GroupOrderPanel, GroupTotal } from "@/components/GroupOrderPanel";
 export const Route = createFileRoute("/commande")({
   head: () => ({
     meta: [
-      { title: "Finaliser ma commande — Don't mind it !" },
+      { title: "Finaliser ma commande — Vioum" },
       { name: "description", content: "Indique tes infos de livraison et ton mode de paiement." },
-      { property: "og:title", content: "Finaliser ma commande — Don't mind it !" },
+      { property: "og:title", content: "Finaliser ma commande — Vioum" },
       { property: "og:description", content: "Livraison et paiement." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

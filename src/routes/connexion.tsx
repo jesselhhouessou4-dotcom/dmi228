@@ -11,8 +11,8 @@ import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/connexion")({
   head: () => ({ meta: [
-    { title: "Connexion client — Don't mind it !" }, { name: "description", content: "Connecte-toi pour retrouver tes commandes et notifications DMI." },
-    { property: "og:title", content: "Connexion client — Don't mind it !" }, { property: "og:description", content: "Ton compte client DMI." },
+    { title: "Connexion client — Vioum" }, { name: "description", content: "Connecte-toi pour retrouver tes commandes et notifications Vioum." },
+    { property: "og:title", content: "Connexion client — Vioum" }, { property: "og:description", content: "Ton compte client Vioum." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }), component: CustomerLogin,
 });

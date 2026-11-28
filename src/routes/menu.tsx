@@ -20,9 +20,9 @@ import {
 export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
-      { title: "Menu — Don't mind it !" },
+      { title: "Menu — Vioum" },
       { name: "description", content: "Plats, desserts et boissons : choisis et ajoute au panier." },
-      { property: "og:title", content: "Menu — Don't mind it !" },
+      { property: "og:title", content: "Menu — Vioum" },
       { property: "og:description", content: "Découvre nos plats, desserts et boissons." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -242,7 +242,7 @@ function MenuPage() {
   const cartButton = (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <button className="relative flex shrink-0 items-center gap-2 rounded-full bg-brand-foreground px-4 py-2 font-bold text-brand">
+        <button className="relative flex shrink-0 items-center gap-2 rounded-full bg-primary px-4 py-2 font-bold text-primary-foreground">
           <ShoppingBag className="h-5 w-5" />
           <span>{formatPrice(cart.total)}</span>
           {cart.count > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1 text-xs text-destructive-foreground">{cart.count}</span>}
