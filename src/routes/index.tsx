@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { UtensilsCrossed } from "lucide-react";
+import { ArrowRight, UtensilsCrossed, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HomeReveal, HomeParallax } from "@/components/HomeMotion";
 import { HomeCarousel } from "@/components/HomeCarousel";
@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatPrice } from "@/lib/cart";
 import { DISH_COLUMNS, categoryLabel, type Dish } from "@/lib/dishes";
 import { Logo } from "@/components/Logo";
+import { DeliveryBadge, LockNotice } from "@/components/DeliveryBadge";
 import { CustomerNav } from "@/components/CustomerNav";
 
 export const Route = createFileRoute("/")({
@@ -49,6 +50,7 @@ function Index() {
             <span>ne te fatigue pas à chercher ni à te déplacer :</span>{" "}
             <span>on s'occupe de tout.</span>
           </p></HomeReveal>
+          <HomeReveal direction="up" className="mt-4 max-w-md"><DeliveryBadge /><LockNotice /></HomeReveal>
         </div>
         <HomeReveal direction="right" className="mt-10 w-full min-w-0 flex-1 md:mt-0"><HomeParallax><HomeCarousel dishes={data ?? []} /></HomeParallax></HomeReveal>
       </div>
@@ -84,7 +86,7 @@ function Featured({ dishes }: { dishes: Dish[] }) {
       </div>
       <HomeReveal>
         <div className="mt-10 text-center">
-          <Button asChild className="home-action h-14 rounded-full bg-primary px-10 text-lg font-bold text-primary-foreground shadow-bubble hover:bg-primary"><Link to="/menu">Commander</Link></Button>
+          <Button asChild className="home-action h-14 rounded-full bg-primary px-10 text-lg font-bold text-primary-foreground shadow-bubble group hover:bg-primary"><Link to="/menu"><Zap className="size-5" />Commander<ArrowRight className="size-5 transition-transform duration-200 group-hover:translate-x-1.5" /></Link></Button>
         </div>
       </HomeReveal>
     </section>

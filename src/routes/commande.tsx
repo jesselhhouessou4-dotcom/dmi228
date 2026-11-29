@@ -1,3 +1,4 @@
+import { LockNotice } from "@/components/DeliveryBadge";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -57,6 +58,7 @@ function CheckoutPage() {
   const lead = settings?.lead_minutes ?? 60;
   const grp = useCartGroup();
   const isGroup = grp.active;
+  const blocked = !!settings?.individual_locked && !isGroup;
   const minWhen = toLocalInput(isGroup && grp.settings ? groupMinDate(grp.settings) : new Date(Date.now() + lead * 60000));
   const [dtype, setDtype] = useState<"etudiant" | "externe" | null>(null);
   const [place, setPlace] = useState("");
@@ -105,6 +107,7 @@ function CheckoutPage() {
       const hm = when.slice(11, 16);
       if (settings && (hm < settings.open_time.slice(0, 5) || hm > settings.close_time.slice(0, 5))) { toast.error(`Livraison entre ${settings.open_time.slice(0, 5)} et ${settings.close_time.slice(0, 5)}`); return; }
     } else {
+    if (blocked) { toast.error("Les commandes individuelles sont fermées pour le moment."); return; }
     if (!otype) { toast.error("Choisis maintenant ou pré-commande"); return; }
     if (otype === "immediate" && !immediateOpen) { toast.error("Commandes immédiates fermées, choisis la pré-commande"); return; }
     if (otype === "preorder") {
@@ -155,6 +158,7 @@ function CheckoutPage() {
     <div className="min-h-screen">
       <SiteHeader />
       <form onSubmit={submit} className="mx-auto max-w-lg space-y-6 px-4 py-8">
+        {blocked && <LockNotice />}
         <h1 className="text-3xl font-black">Livraison</h1>
         {!user && <div className="border-l-4 border-primary pl-4 text-sm"><p>Un compte te permet de retrouver tes commandes et de recevoir des notifications. Tu peux aussi commander sans compte.</p><Button asChild variant="link" className="mt-1 p-0"><Link to="/connexion">Me connecter ou créer un compte</Link></Button></div>}
         <div className="space-y-4 rounded-[2rem] bg-card p-5 shadow-bubble">
@@ -252,7 +256,7 @@ function CheckoutPage() {
           {grp.applied && grp.summary && <p className="mt-1 text-right text-sm font-bold text-primary">Total économisé : {formatPrice(grp.summary.saved)}</p>}
         </div>
 
-        <button disabled={loading} className="h-14 w-full rounded-full bg-primary text-lg font-bold text-primary-foreground disabled:opacity-60">
+        <button disabled={loading || blocked} className="h-14 w-full rounded-full bg-primary text-lg font-bold text-primary-foreground disabled:opacity-60">
           {loading ? "Envoi…" : "Envoyer ma commande"}
         </button>
       </form>

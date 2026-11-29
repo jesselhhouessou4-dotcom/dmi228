@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { toast } from "sonner";
-import { Check } from "lucide-react";
+import { Bike, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Input } from "@/components/ui/input";
@@ -98,7 +98,19 @@ function Suivi() {
                 {order.payment_method === "mobile_money" && <p className="mt-2 text-sm font-bold">Ton remboursement sera traité par notre équipe.</p>}
               </div>
             ) : (
-              <ol className="mt-6 grid grid-cols-4 gap-2">
+              <>
+              {idx >= 0 && (
+                <div className="relative mt-6 h-10" aria-hidden="true">
+                  <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-secondary" />
+                  <div className="absolute left-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-primary transition-all duration-700 ease-out" style={{ width: `${((idx + 0.5) / TRACK_STEPS.length) * 100}%` }} />
+                  <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-700 ease-out" style={{ left: `${((idx + 0.5) / TRACK_STEPS.length) * 100}%` }}>
+                    <span className={`flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-bubble ${order.status === "en_livraison" ? "motion-safe:animate-pulse" : ""}`}>
+                      {order.status === "livrée" ? <Check className="size-5" /> : <Bike className="size-5" />}
+                    </span>
+                  </div>
+                </div>
+              )}
+              <ol className="mt-3 grid grid-cols-4 gap-2">
                 {TRACK_STEPS.map((s, i) => (
                   <li key={s.v} className="text-center">
                     <div className={`mx-auto flex h-10 w-10 items-center justify-center rounded-full font-black ${i <= idx ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground"}`}>
@@ -109,6 +121,7 @@ function Suivi() {
                   </li>
                 ))}
               </ol>
+              </>
             )}
 
             <div className="mt-6 space-y-1 border-t pt-4 text-sm">

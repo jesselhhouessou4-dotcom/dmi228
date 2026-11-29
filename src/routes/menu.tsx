@@ -9,6 +9,8 @@ import { useCart, formatPrice } from "@/lib/cart";
 import { CATEGORIES, DISH_COLUMNS, categoryLabel, type Dish } from "@/lib/dishes";
 import { SiteHeader } from "@/components/SiteHeader";
 import { GroupOrderPanel, GroupTotal } from "@/components/GroupOrderPanel";
+import { DeliveryBadge, LockNotice } from "@/components/DeliveryBadge";
+import { useShopSettings } from "@/lib/shop-settings";
 import { useCartGroup } from "@/lib/group-pricing";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -229,6 +231,8 @@ function MenuPage() {
   const [open, setOpen] = useState(false);
   const [detail, setDetail] = useState<Dish | null>(null);
   const grp = useCartGroup();
+  const { data: shop } = useShopSettings();
+  const individualBlocked = !!shop?.individual_locked && !grp.active;
   const { data: dishes, isLoading } = useQuery({
     queryKey: ["dishes", "published"],
     queryFn: async () => {
@@ -242,9 +246,9 @@ function MenuPage() {
   const cartButton = (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <button className="relative flex shrink-0 items-center gap-2 rounded-full bg-primary px-4 py-2 font-bold text-primary-foreground">
+        <button aria-label={`Panier, ${formatPrice(cart.total)}`} className="relative flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary font-bold text-primary-foreground sm:h-auto sm:w-auto sm:px-4 sm:py-2">
           <ShoppingBag className="h-5 w-5" />
-          <span>{formatPrice(cart.total)}</span>
+          <span className="hidden sm:inline">{formatPrice(cart.total)}</span>
           {cart.count > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1 text-xs text-destructive-foreground">{cart.count}</span>}
         </button>
       </SheetTrigger>
@@ -285,7 +289,8 @@ function MenuPage() {
         <div className="border-t p-4">
           <div className="mb-3 flex justify-between text-lg font-bold"><span>Total</span><GroupTotal /></div>
           {grp.applied && grp.summary && <p className="-mt-2 mb-3 text-right text-sm font-bold text-primary">Total économisé : {formatPrice(grp.summary.saved)}</p>}
-          <button disabled={cart.items.length === 0} onClick={() => setConfirm(true)} className="h-12 w-full rounded-full bg-primary font-bold text-primary-foreground disabled:opacity-50">
+          {individualBlocked && cart.items.length > 0 && <p className="mb-3 text-center text-sm font-semibold text-muted-foreground">Les commandes individuelles sont fermées : active la commande groupée pour commander.</p>}
+          <button disabled={cart.items.length === 0 || individualBlocked} onClick={() => setConfirm(true)} className="h-12 w-full rounded-full bg-primary font-bold text-primary-foreground disabled:opacity-50">
             Valider ma commande
           </button>
         </div>
@@ -299,8 +304,10 @@ function MenuPage() {
       <main className="mx-auto max-w-5xl px-4 py-8">
         <h1 className="text-3xl font-black">Le menu</h1>
         <p className="mt-1 text-muted-foreground">Touche un article pour voir sa fiche.</p>
+        <DeliveryBadge className="mt-3" />
+        <LockNotice className="mt-3" />
         {isLoading && <p className="mt-8 text-muted-foreground">Chargement…</p>}
-        <nav className="sticky top-16 z-10 mt-5 flex gap-2 overflow-x-auto bg-background py-2 shadow-[0_8px_12px_-10px_rgba(0,0,0,0.25)]">
+        <nav className="sticky top-[61px] z-10 sm:top-[73px] mt-5 flex gap-2 overflow-x-auto bg-background py-2 shadow-[0_8px_12px_-10px_rgba(0,0,0,0.25)]">
           {CATEGORIES.map((c) => (
             <a key={c.id} href={`#${c.id}`} className="shrink-0 rounded-full bg-secondary px-5 py-2 font-bold text-secondary-foreground hover:bg-primary hover:text-primary-foreground">{c.label}</a>
           ))}
