@@ -73,7 +73,7 @@ function Suivi() {
       <main className="mx-auto max-w-2xl px-4 py-8">
         <h1 className="text-3xl font-black">Suivre ma commande</h1>
         <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (input.trim()) navigate({ to: "/suivi", search: { n: input.trim().toUpperCase() } }); }}>
-          <Input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ex. DMI-1042" className="h-12 rounded-full" />
+          <Input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ex. DMI-7K3Q9M2X" className="h-12 rounded-full" />
           <button className="h-12 shrink-0 rounded-full bg-primary px-6 font-bold text-primary-foreground">Voir</button>
         </form>
         {saved.length > 0 && (
@@ -84,7 +84,7 @@ function Suivi() {
         )}
 
         {n && isLoading && <p className="mt-8 text-muted-foreground">Chargement…</p>}
-        {n && !isLoading && !order && <p className="mt-8 text-muted-foreground">Aucune commande trouvée avec ce numéro.</p>}
+        {n && !isLoading && !order && <p className="mt-8 text-muted-foreground">Aucune commande trouvée avec ce numéro. Si tu as un compte, connecte-toi pour retrouver tes anciennes commandes.</p>}
 
         {order && (
           <div className="mt-8 rounded-[2rem] bg-card p-6 shadow-bubble">
