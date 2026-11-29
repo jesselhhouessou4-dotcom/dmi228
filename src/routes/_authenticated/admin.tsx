@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { Bell, Pencil, Plus, Trash2, UtensilsCrossed, X } from "lucide-react";
+import { Bell, LogOut, Pencil, Plus, Trash2, UtensilsCrossed, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Input } from "@/components/ui/input";
@@ -71,7 +71,7 @@ function AdminPage() {
     navigate({ to: "/auth", replace: true });
   };
 
-  const out = <button onClick={signOut} className="shrink-0 rounded-full bg-primary px-3 py-2 text-xs font-bold text-primary-foreground sm:px-4 sm:text-sm">Déconnexion</button>;
+  const out = <button onClick={signOut} aria-label="Déconnexion" title="Déconnexion" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground sm:h-auto sm:w-auto sm:px-4 sm:py-2 sm:text-sm"><LogOut className="h-4 w-4 sm:hidden" /><span className="hidden sm:inline">Déconnexion</span></button>;
 
   if (isLoading) return <div className="min-h-screen"><SiteHeader right={out} /></div>;
   if (!isAdmin)
@@ -87,7 +87,7 @@ function AdminPage() {
       <main className="mx-auto max-w-5xl px-4 py-6 sm:py-8">
         <h1 className="text-2xl font-black sm:text-3xl">Espace admin</h1>
         <Tabs defaultValue="orders" className="mt-6">
-          <TabsList className="flex h-auto w-full justify-start overflow-x-auto rounded-3xl sm:w-auto">
+          <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 rounded-3xl sm:w-auto">
             <TabsTrigger value="orders" className="rounded-full">Commandes</TabsTrigger>
             <TabsTrigger value="dishes" className="rounded-full">Articles</TabsTrigger>
             <TabsTrigger value="extras" className="rounded-full">Suppléments</TabsTrigger>
@@ -196,15 +196,15 @@ function Orders() {
         {(fStatus !== "all" || fType !== "all" || fDate) && <button onClick={() => { setFStatus("all"); setFType("all"); setFDate(""); }} className="text-sm underline">Effacer</button>}
       </div>
       {!list.length ? <p className="mt-6 text-muted-foreground">Aucune commande à afficher. Les nouvelles apparaîtront ici en temps réel.</p> : (
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           {list.map((o) => (
-            <div key={o.id} className={`rounded-[2rem] bg-card p-5 shadow-bubble ${o.status === "livrée" || o.status === "annulée" ? "opacity-60" : ""}`}>
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
+            <div key={o.id} className={`min-w-0 rounded-[2rem] bg-card p-5 shadow-bubble ${o.status === "livrée" || o.status === "annulée" ? "opacity-60" : ""}`}>
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">
                   {o.order_type === "group" ? <span className="inline-block rounded-full bg-destructive px-2 py-0.5 text-xs font-black text-destructive-foreground">👥 GROUPÉE{o.scheduled_at ? ` · ${fmtDate(o.scheduled_at)}` : ""}</span> : <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-black ${o.order_type === "preorder" ? "bg-accent text-accent-foreground" : "bg-primary text-primary-foreground"}`}>
                     {o.order_type === "preorder" ? `PRÉ-COMMANDE${o.scheduled_at ? ` · ${fmtDate(o.scheduled_at)}` : ""}` : "IMMÉDIATE"}
                   </span>}
-                  <p className="mt-1 truncate text-lg font-bold">{o.order_number ? `${o.order_number} · ` : ""}{o.customer_name}</p>
+                  <p className="mt-1 break-words text-lg font-bold">{o.order_number ? `${o.order_number} · ` : ""}{o.customer_name}</p>
                   <p className="text-xs text-muted-foreground">Reçue le {fmtDate(o.created_at)}</p>
                   {o.status === "annulée" && <p className="text-xs font-bold text-destructive">Annulée par {o.cancelled_by === "client" ? "le client" : "l'équipe"}{o.cancel_reason ? ` — ${o.cancel_reason}` : ""}</p>}
                 </div>
@@ -213,12 +213,12 @@ function Orders() {
                 </select>
               </div>
               <div className="mt-3 space-y-1 text-sm">
-                {o.items.map((i, k) => <div key={k}><div className="flex justify-between gap-2"><span>{i.quantity} × {i.name}{i.format && !i.name.includes(i.format) ? ` (${i.format})` : ""}</span><span className="shrink-0">{formatPrice(i.price * i.quantity)}</span></div>{i.extras?.map((e, j) => <p key={j} className="pl-4 text-xs font-semibold text-muted-foreground">+ {e.quantity} × {e.name} ({formatPrice(e.price)})</p>)}</div>)}
+                {o.items.map((i, k) => <div key={k}><div className="flex justify-between gap-2"><span className="min-w-0 break-words">{i.quantity} × {i.name}{i.format && !i.name.includes(i.format) ? ` (${i.format})` : ""}</span><span className="shrink-0">{formatPrice(i.price * i.quantity)}</span></div>{i.extras?.map((e, j) => <p key={j} className="pl-4 text-xs font-semibold text-muted-foreground">+ {e.quantity} × {e.name} ({formatPrice(e.price)})</p>)}</div>)}
               </div>
               {o.note && <p className="mt-2 rounded-xl bg-secondary p-2 text-sm">📝 {o.note}</p>}
               <div className="mt-3 space-y-1 border-t pt-3 text-sm">
                 {o.customer_phone && <p><b>Tél :</b> <a href={`tel:${o.customer_phone.replace(/\s/g, "")}`} className="font-bold text-primary">{o.customer_phone}</a></p>}
-                {o.customer_email && <p className="truncate"><b>E-mail :</b> {o.customer_email}</p>}
+                {o.customer_email && <p className="break-all"><b>E-mail :</b> {o.customer_email}</p>}
                 <p className="break-words"><b>Lieu :</b> {o.delivery_location}</p>
                 <p><b>Paiement :</b> {o.payment_method === "cash" ? "Cash à la livraison" : "Mobile money (Mixx)"}</p>
                 <p className="text-base font-bold">Total : {o.discount_total ? <s className="mr-1 text-sm text-muted-foreground">{formatPrice(o.original_total ?? 0)}</s> : null}{formatPrice(o.total)}</p>
@@ -476,9 +476,9 @@ function Settings() {
     queryKey: ["shop-settings"],
     queryFn: async () => (await supabase.from("shop_settings").select("*").eq("id", 1).maybeSingle()).data,
   });
-  const [form, setForm] = useState<{ open: string; close: string; lead: string } | null>(null);
+  const [form, setForm] = useState<{ open: string; close: string; lead: string; eta: string } | null>(null);
   useEffect(() => {
-    if (data && !form) setForm({ open: data.open_time.slice(0, 5), close: data.close_time.slice(0, 5), lead: String(data.lead_minutes) });
+    if (data && !form) setForm({ open: data.open_time.slice(0, 5), close: data.close_time.slice(0, 5), lead: String(data.lead_minutes), eta: String(data.eta_minutes ?? 30) });
   }, [data, form]);
   if (!data || !form) return null;
 
@@ -492,12 +492,21 @@ function Settings() {
     e.preventDefault();
     const lead = parseInt(form.lead, 10);
     if (isNaN(lead) || lead < 0 || lead > 1440) { toast.error("Délai entre 0 et 1440 minutes"); return; }
+    const eta = parseInt(form.eta, 10);
+    if (isNaN(eta) || eta < 5 || eta > 240) { toast.error("Délai de livraison affiché entre 5 et 240 minutes"); return; }
     if (form.open >= form.close) { toast.error("L'ouverture doit être avant la fermeture"); return; }
-    if (await update({ open_time: form.open, close_time: form.close, lead_minutes: lead })) toast.success("Horaires enregistrés");
+    if (await update({ open_time: form.open, close_time: form.close, lead_minutes: lead, eta_minutes: eta })) toast.success("Réglages enregistrés");
   };
 
   return (
     <div className="mt-4 max-w-md space-y-4">
+      <div className={`flex items-center justify-between gap-3 rounded-[2rem] p-5 shadow-bubble ${data.individual_locked ? "border-2 border-primary bg-primary/10" : "bg-card"}`}>
+        <div className="min-w-0">
+          <p className="font-bold">Verrouiller les commandes individuelles</p>
+          <p className="text-sm text-muted-foreground">{data.individual_locked ? "Verrouillées — seules les commandes groupées sont acceptées" : "Déverrouillées — tout le monde peut commander"}</p>
+        </div>
+        <Switch checked={!!data.individual_locked} onCheckedChange={async (v) => { if (await update({ individual_locked: v })) toast.success(v ? "Commandes individuelles verrouillées" : "Commandes individuelles déverrouillées"); }} aria-label="Verrouiller les commandes individuelles" />
+      </div>
       <div className="flex items-center justify-between rounded-[2rem] bg-card p-5 shadow-bubble">
         <div>
           <p className="font-bold">Commandes immédiates</p>
@@ -512,6 +521,7 @@ function Settings() {
           <label className="text-sm font-semibold">Fermeture<Input type="time" value={form.close} onChange={(e) => setForm({ ...form, close: e.target.value })} className="mt-1 h-11 rounded-xl" /></label>
         </div>
         <label className="block text-sm font-semibold">Délai minimum avant livraison (minutes)<Input type="number" min={0} max={1440} value={form.lead} onChange={(e) => setForm({ ...form, lead: e.target.value })} className="mt-1 h-11 rounded-xl" /></label>
+        <label className="block text-sm font-semibold">Délai de livraison affiché aux clients (minutes)<Input type="number" min={5} max={240} value={form.eta} onChange={(e) => setForm({ ...form, eta: e.target.value })} className="mt-1 h-11 rounded-xl" /><span className="mt-1 block text-xs font-normal text-muted-foreground">Affiché sur l'accueil et le menu : « Livré en ~{form.eta || "…"} min ».</span></label>
         <button className="h-11 w-full rounded-full bg-primary font-bold text-primary-foreground">Enregistrer</button>
       </form>
     </div>
