@@ -265,24 +265,30 @@ export type Database = {
       shop_settings: {
         Row: {
           close_time: string
+          eta_minutes: number
           id: number
           immediate_open: boolean
+          individual_locked: boolean
           lead_minutes: number
           open_time: string
           updated_at: string
         }
         Insert: {
           close_time?: string
+          eta_minutes?: number
           id?: number
           immediate_open?: boolean
+          individual_locked?: boolean
           lead_minutes?: number
           open_time?: string
           updated_at?: string
         }
         Update: {
           close_time?: string
+          eta_minutes?: number
           id?: number
           immediate_open?: boolean
+          individual_locked?: boolean
           lead_minutes?: number
           open_time?: string
           updated_at?: string
