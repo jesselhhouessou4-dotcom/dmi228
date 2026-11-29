@@ -102,7 +102,8 @@
 .home-reveal[data-visible="false"] { opacity: 0; transform: translate3d(0, 24px, 0) scale(.97); }
 .home-reveal[data-visible="false"][data-direction="left"] { transform: translate3d(-30px, 0, 0) scale(.97); }
 .home-reveal[data-visible="false"][data-direction="right"] { transform: translate3d(30px, 0, 0) scale(.97); }
-.home-logo { animation: home-logo-drop 700ms cubic-bezier(.2,.7,.3,1) both; }
+.home-logo { position: relative; animation: home-logo-dash 650ms cubic-bezier(.16,.8,.3,1) both; }
+.home-logo::before { content: ""; position: absolute; left: -18%; top: 22%; width: 46%; height: 46%; border-radius: 999px; pointer-events: none; opacity: 0; background: repeating-linear-gradient(to bottom, var(--primary) 0 3px, transparent 3px 12px); -webkit-mask-image: linear-gradient(to left, #000, transparent); mask-image: linear-gradient(to left, #000, transparent); animation: home-streaks 650ms ease-out both; }
 .home-exclamation { transform-origin: bottom center; animation: home-pop 420ms 240ms both; }
 .home-concept span { display: block; animation: home-line-in 480ms both; }
 .home-concept span:nth-child(1) { animation-delay: 260ms; }
@@ -125,6 +126,8 @@
   .home-action:hover, .home-dish:hover { transform: translateY(-4px) scale(1.02); box-shadow: var(--shadow-home-raised); }
 }
 @keyframes home-logo-drop { 0% { opacity: 0; transform: translateY(-100px) scale(.96); } 65% { opacity: 1; transform: translateY(8px) scale(1.02); } 82% { transform: translateY(-4px) scale(1); } 100% { transform: translateY(0); } }
+@keyframes home-logo-dash { 0% { opacity: 0; transform: translateX(-140px) skewX(-14deg); } 60% { opacity: 1; transform: translateX(10px) skewX(-4deg); } 82% { transform: translateX(-3px) skewX(1deg); } 100% { transform: translateX(0) skewX(0); } }
+@keyframes home-streaks { 0% { opacity: .85; transform: translateX(-40px) scaleX(1.5); } 70% { opacity: .5; } 100% { opacity: 0; transform: translateX(14px) scaleX(.2); } }
 @keyframes home-pop { 0% { opacity: 0; transform: scale(.3) rotate(-8deg); } 70% { opacity: 1; transform: scale(1.18) rotate(3deg); } 100% { transform: scale(1) rotate(0); } }
 @keyframes home-line-in { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
 @media (max-width: 767px) {
