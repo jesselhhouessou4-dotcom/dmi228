@@ -9,7 +9,7 @@ export function Logo({ variante = "complet", className = "" }: { variante?: "com
     variante === "icone" ? [33, 32, "h-8"]
     : variante === "hero" ? [362, 120, "h-24 md:h-32"]
     : variante === "grand" ? [242, 80, "h-20"]
-    : [145, 48, "h-12"];
+    : [145, 48, "h-9 sm:h-12"];
   const sombre = variante === "icone" ? "/logo-vioum-mark.png" : "/logo-vioum.png";
   const clair = variante === "icone" ? "/logo-vioum-mark-clair.png" : "/logo-vioum-clair.png";
   return (
